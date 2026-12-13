@@ -13,7 +13,8 @@ book:
   site-url: "https://caiocvelasco.github.io/foundations-for-causal-inference/"
   description: "In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications."
   image: images/principal_2.png
-  open-graph: true
+  open-graph:
+    image: images/principal_2.png
   google-analytics: "G-DBT664T94D"
 
   search: true
