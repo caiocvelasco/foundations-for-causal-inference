@@ -367,9 +367,9 @@ But even knowing that all the marginal laws are equal, one question remains:
 
 This brings us to one of the most important ideas in Probability Theory: [**conditioning**]{.conceito}.
 
-The intuition is simple:
+The central idea is simple:
 
-> we have a probabilistic model; we receive new information; should we revise the probabilities we assign to events?
+> what is the probability of an event when we restrict our attention to cases in which another event is true?
 
 We will use the notation
 
@@ -377,23 +377,23 @@ $$
 P(B\mid A)
 $$
 
-to represent the probability we assign to $B$ **after learning that $A$ has occurred**.
+to represent the probability of $B$ **under the condition $A$**.
 
-For now, we do not need the formula for conditional probability. What matters is understanding its purpose: **revising probabilities in light of new information**.
+This definition is not temporal: $A$ need not occur in the future. We are simply describing the probability of $B$ within the part of the sample space in which $A$ is true.
 
 ### An example involving a single trial
 
-Consider a fair die.
+Consider a fair die that has already been rolled, but whose outcome remains covered.
 
-Before receiving any information,
+Without any additional condition,
 
 $$
 P(\text{even})=\frac12.
 $$
 
-Now someone tells us that the outcome was greater than $3$.
+Now consider the condition that the outcome is greater than $3$.
 
-The only outcomes that are still possible are
+Under this condition, the possible outcomes are
 
 $$
 \{4,5,6\}.
@@ -405,9 +405,9 @@ $$
 P(\text{even}\mid \text{outcome}>3)=\frac23.
 $$
 
-The new information has changed our probabilistic assessment.
+**Nothing here requires us to talk about the future**: we are comparing the probability of an even outcome in the original model with its probability under the condition that the outcome is greater than 3.
 
-Conditioning does not require repeated trials. We are simply updating the probabilistic model in light of additional information.
+If the additional information we receive **is precisely that this condition is true**, the conditional law can also be interpreted as a **_revised_ probability model**. In the next chapter, we will see why this interpretation is useful — and why it is not part of the definition of conditional probability.
 
 ### Now return to our trials
 

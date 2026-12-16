@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
 
 <title>The IID Case – Foundations for Causal Inference</title>
 <style>
@@ -110,6 +111,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="The IID Case – Foundations for Causal Inference">
+<meta property="og:description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
+<meta property="og:image" content="https://caiocvelasco.github.io/foundations-for-causal-inference/chapters/images/principal_2.png">
+<meta property="og:site_name" content="Foundations for Causal Inference">
 </head>
 
 <body class="nav-sidebar docked quarto-light">
@@ -228,7 +233,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></a>
+  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08_statistical_space.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">From the Statistical Space to the Probability Model</span></a>
   </div>
 </li>
       </ul>
@@ -641,25 +651,25 @@ P_1=P_2=\cdots=P_n=P.
 <section id="dependence-does-information-about-one-trial-change-what-we-know-about-another" class="level2">
 <h2 class="anchored" data-anchor-id="dependence-does-information-about-one-trial-change-what-we-know-about-another">2. Dependence: does information about one trial change what we know about another?</h2>
 <p>This brings us to one of the most important ideas in Probability Theory: <span class="conceito"><strong>conditioning</strong></span>.</p>
-<p>The intuition is simple:</p>
+<p>The central idea is simple:</p>
 <blockquote class="blockquote">
-<p>we have a probabilistic model; we receive new information; should we revise the probabilities we assign to events?</p>
+<p>what is the probability of an event when we restrict our attention to cases in which another event is true?</p>
 </blockquote>
 <p>We will use the notation</p>
 <p><span class="math display">\[
 P(B\mid A)
 \]</span></p>
-<p>to represent the probability we assign to <span class="math inline">\(B\)</span> <strong>after learning that <span class="math inline">\(A\)</span> has occurred</strong>.</p>
-<p>For now, we do not need the formula for conditional probability. What matters is understanding its purpose: <strong>revising probabilities in light of new information</strong>.</p>
+<p>to represent the probability of <span class="math inline">\(B\)</span> <strong>under the condition <span class="math inline">\(A\)</span></strong>.</p>
+<p>This definition is not temporal: <span class="math inline">\(A\)</span> need not occur in the future. We are simply describing the probability of <span class="math inline">\(B\)</span> within the part of the sample space in which <span class="math inline">\(A\)</span> is true.</p>
 <section id="an-example-involving-a-single-trial" class="level3">
 <h3 class="anchored" data-anchor-id="an-example-involving-a-single-trial">An example involving a single trial</h3>
-<p>Consider a fair die.</p>
-<p>Before receiving any information,</p>
+<p>Consider a fair die that has already been rolled, but whose outcome remains covered.</p>
+<p>Without any additional condition,</p>
 <p><span class="math display">\[
 P(\text{even})=\frac12.
 \]</span></p>
-<p>Now someone tells us that the outcome was greater than <span class="math inline">\(3\)</span>.</p>
-<p>The only outcomes that are still possible are</p>
+<p>Now consider the condition that the outcome is greater than <span class="math inline">\(3\)</span>.</p>
+<p>Under this condition, the possible outcomes are</p>
 <p><span class="math display">\[
 \{4,5,6\}.
 \]</span></p>
@@ -667,8 +677,8 @@ P(\text{even})=\frac12.
 <p><span class="math display">\[
 P(\text{even}\mid \text{outcome}&gt;3)=\frac23.
 \]</span></p>
-<p>The new information has changed our probabilistic assessment.</p>
-<p>Conditioning does not require repeated trials. We are simply updating the probabilistic model in light of additional information.</p>
+<p><strong>Nothing here requires us to talk about the future</strong>: we are comparing the probability of an even outcome in the original model with its probability under the condition that the outcome is greater than 3.</p>
+<p>If the additional information we receive <strong>is precisely that this condition is true</strong>, the conditional law can also be interpreted as a <strong><em>revised</em> probability model</strong>. In the next chapter, we will see why this interpretation is useful — and why it is not part of the definition of conditional probability.</p>
 </section>
 <section id="now-return-to-our-trials" class="level3">
 <h3 class="anchored" data-anchor-id="now-return-to-our-trials">Now return to our trials</h3>
@@ -1055,7 +1065,7 @@ x=(x_1,\ldots,x_n)
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/caiocvelasco\.github\.io\/foundations-for-causal-inference\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1389,8 +1399,8 @@ x=(x_1,\ldots,x_n)
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/07_conditional_probability.html" class="pagination-link" aria-label="Conditional Probability: Information, Updating Probabilities, and Bayes">
-        <span class="nav-page-text"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/07_conditional_probability.html" class="pagination-link" aria-label="Conditional Probability: Conditioning and Model Revision">
+        <span class="nav-page-text"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

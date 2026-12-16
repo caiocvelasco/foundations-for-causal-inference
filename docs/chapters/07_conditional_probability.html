@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
 
-<title>Conditional Probability: Information, Updating Probabilities, and Bayes – Foundations for Causal Inference</title>
+<title>Conditional Probability: Conditioning and Model Revision – Foundations for Causal Inference</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,6 +31,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../chapters/08_statistical_space.html" rel="next">
 <link href="../chapters/06_iid.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -109,6 +111,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Conditional Probability: Conditioning and Model Revision – Foundations for Causal Inference">
+<meta property="og:description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
+<meta property="og:image" content="https://caiocvelasco.github.io/foundations-for-causal-inference/chapters/images/principal_2.png">
+<meta property="og:site_name" content="Foundations for Causal Inference">
 </head>
 
 <body class="nav-sidebar docked quarto-light">
@@ -120,7 +126,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01_from_uncertainty_to_probability.html">Module 1 - Probability</a></li><li class="breadcrumb-item"><a href="../chapters/07_conditional_probability.html"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01_from_uncertainty_to_probability.html">Module 1 - Probability</a></li><li class="breadcrumb-item"><a href="../chapters/07_conditional_probability.html"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -227,7 +233,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></a>
+  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08_statistical_space.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">From the Statistical Space to the Probability Model</span></a>
   </div>
 </li>
       </ul>
@@ -242,23 +253,20 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#new-information-a-new-question" id="toc-new-information-a-new-question" class="nav-link active" data-scroll-target="#new-information-a-new-question">1. New information, a new question</a></li>
-  <li><a href="#the-revised-probability-model" id="toc-the-revised-probability-model" class="nav-link" data-scroll-target="#the-revised-probability-model">2. The revised probability model</a></li>
-  <li><a href="#probabilities-as-beliefs-what-does-this-language-mean" id="toc-probabilities-as-beliefs-what-does-this-language-mean" class="nav-link" data-scroll-target="#probabilities-as-beliefs-what-does-this-language-mean">3. Probabilities as beliefs: what does this language mean?</a></li>
-  <li><a href="#the-multiplication-rule" id="toc-the-multiplication-rule" class="nav-link" data-scroll-target="#the-multiplication-rule">4. The multiplication rule</a></li>
-  <li><a href="#total-probability-different-ways-an-event-can-occur" id="toc-total-probability-different-ways-an-event-can-occur" class="nav-link" data-scroll-target="#total-probability-different-ways-an-event-can-occur">5. Total probability: different ways an event can occur</a></li>
-  <li><a href="#bayes-from-observed-information-to-possible-scenarios" id="toc-bayes-from-observed-information-to-possible-scenarios" class="nav-link" data-scroll-target="#bayes-from-observed-information-to-possible-scenarios">6. Bayes: from observed information to possible scenarios</a></li>
-  <li><a href="#returning-to-independence" id="toc-returning-to-independence" class="nav-link" data-scroll-target="#returning-to-independence">7. Returning to independence</a></li>
-  <li><a href="#before-continuing" id="toc-before-continuing" class="nav-link" data-scroll-target="#before-continuing">Before continuing</a></li>
+  <li><a href="#what-does-it-mean-to-work-under-a-condition" id="toc-what-does-it-mean-to-work-under-a-condition" class="nav-link active" data-scroll-target="#what-does-it-mean-to-work-under-a-condition">1. What does it mean to work under a condition?</a></li>
+  <li><a href="#the-conditional-probability-law" id="toc-the-conditional-probability-law" class="nav-link" data-scroll-target="#the-conditional-probability-law">2. The conditional probability law</a></li>
+  <li><a href="#when-can-this-be-seen-as-a-revision-of-the-model" id="toc-when-can-this-be-seen-as-a-revision-of-the-model" class="nav-link" data-scroll-target="#when-can-this-be-seen-as-a-revision-of-the-model">3. When can this be seen as a revision of the model?</a></li>
+  <li><a href="#returning-to-independence" id="toc-returning-to-independence" class="nav-link" data-scroll-target="#returning-to-independence">4. Returning to independence</a></li>
+  <li><a href="#before-moving-on" id="toc-before-moving-on" class="nav-link" data-scroll-target="#before-moving-on">Before moving on</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01_from_uncertainty_to_probability.html">Module 1 - Probability</a></li><li class="breadcrumb-item"><a href="../chapters/07_conditional_probability.html"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01_from_uncertainty_to_probability.html">Module 1 - Probability</a></li><li class="breadcrumb-item"><a href="../chapters/07_conditional_probability.html"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></h1>
+<h1 class="title"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></h1>
 </div>
 
 
@@ -276,86 +284,138 @@ window.Quarto = {
 
 
 <!--
-SUPPLEMENTARY CHAPTER / DRAFT FOR LATER REVIEW.
-Objective: carefully develop the interpretation of the revised probability
-model in Bertsekas & Tsitsiklis, without confusing conditional probabilities
-with the need to adopt a subjective interpretation of probability.
-References: Bertsekas & Tsitsiklis, Ch. 1 §§1.3–1.4;
-MIT 6.041, lectures on conditioning, total probability, and Bayes;
-Spanos, discussion of conditioning as a modeling tool.
+OBJECTIVE: develop only the idea of conditional probability introduced in the IID chapter:
+(1) what it means to work under a condition;
+(2) why P(.|B) is a new probability law;
+(3) when this law can be interpreted as a revised probability model;
+(4) how this leads directly back to independence.
+Do not introduce total probability or Bayes' theorem yet.
+Main reference: Bertsekas & Tsitsiklis, ch. 1, conditioning.
 -->
-<p>In the chapter on IID, we used <span class="concept"><strong>conditional probability</strong></span> to investigate whether knowing the result of one trial changes the probabilities associated with another.</p>
-<p>Now let us study this idea in its own right:</p>
+<p>In the previous chapter, conditional probability appeared because we needed to answer a very specific question:</p>
 <blockquote class="blockquote">
-<p><strong>When we receive new information, how should we update the probabilities of a model?</strong></p>
+<p><strong>Does conditioning on the outcome of one trial change the probability associated with another?</strong></p>
 </blockquote>
-<section id="new-information-a-new-question" class="level2">
-<h2 class="anchored" data-anchor-id="new-information-a-new-question">1. New information, a new question</h2>
-<p>We roll a fair die once. Before knowing the outcome, we ask what the probability is that it is even.</p>
-<p>Let <span class="math inline">\(A=\{2,4,6\}\)</span> (“even”) and <span class="math inline">\(B=\{4,5,6\}\)</span> (“greater than 3”). Initially, <span class="math inline">\(P(A)=1/2\)</span>. We then receive the information that <span class="math inline">\(B\)</span> has occurred: now, among <span class="math inline">\(4,5,6\)</span>, two outcomes are even. Thus,</p>
+<p>This question allowed us to develop the intuition behind independence.</p>
+<p>Now let us examine more carefully the mathematical object we used there.</p>
+<section id="what-does-it-mean-to-work-under-a-condition" class="level2">
+<h2 class="anchored" data-anchor-id="what-does-it-mean-to-work-under-a-condition">1. What does it mean to work under a condition?</h2>
+<p>Consider again a fair die that has already been rolled, but whose outcome remains covered.</p>
+<p>If</p>
 <p><span class="math display">\[
-P(A)=\tfrac12,\qquad P(A\mid B)=\tfrac23.
+A=\{2,4,6\}
 \]</span></p>
-<p>We have neither repeated the experiment nor changed the die. <strong>We have changed the information available about the outcome.</strong></p>
-</section>
-<section id="the-revised-probability-model" class="level2">
-<h2 class="anchored" data-anchor-id="the-revised-probability-model">2. The revised probability model</h2>
-<p>For events <span class="math inline">\(A,B\in\mathcal F\)</span> with <span class="math inline">\(P(B)&gt;0\)</span>, we define</p>
+<p>is the event “the outcome is even”, then, without any additional condition,</p>
 <p><span class="math display">\[
-\boxed{P(A\mid B)=\frac{P(A\cap B)}{P(B)}.}
+P(A)=\frac12.
 \]</span></p>
-<p>When we fix the event <span class="math inline">\(B\)</span>, the rule <span class="math inline">\(A\mapsto P(A\mid B)\)</span> is a new probability law on the original events: the <span class="concept"><strong>conditional probability law</strong></span>.</p>
-<p>This is the meaning of the <span class="concept"><strong>revised probability model</strong></span> emphasized by Tsitsiklis: now that we know that <span class="math inline">\(B\)</span> has occurred, probabilities are calculated <strong>within <span class="math inline">\(B\)</span></strong> and appropriately normalized.</p>
-<p>For example, <span class="math inline">\(P(B\mid B)=1\)</span> and <span class="math inline">\(P(B^c\mid B)=0\)</span>.</p>
-</section>
-<section id="probabilities-as-beliefs-what-does-this-language-mean" class="level2">
-<h2 class="anchored" data-anchor-id="probabilities-as-beliefs-what-does-this-language-mean">3. Probabilities as beliefs: what does this language mean?</h2>
-<p>Tsitsiklis also uses the language of <span class="concept"><strong>probabilistic beliefs</strong></span>: a probability expresses the degree of plausibility we assign to an event <strong>within a model</strong>.</p>
-<p>Receiving new information may lead to <span class="concept"><strong>revised beliefs</strong></span>, that is, conditional probabilities that differ from the initial probabilities.</p>
-<p>It is important to distinguish the <strong>language of information updating</strong> from a philosophical claim: the conditional probability formula holds regardless of whether we adopt a frequentist or a subjective interpretation of probability.</p>
-</section>
-<section id="the-multiplication-rule" class="level2">
-<h2 class="anchored" data-anchor-id="the-multiplication-rule">4. The multiplication rule</h2>
-<p>The definition of conditioning implies:</p>
+<p>Now consider</p>
 <p><span class="math display">\[
-\boxed{P(A\cap B)=P(B)P(A\mid B).}
+B=\{4,5,6\},
 \]</span></p>
-<p>If <span class="math inline">\(P(A)&gt;0\)</span>, we can also write <span class="math inline">\(P(A\cap B)=P(A)P(B\mid A)\)</span>. This rule is useful for reasoning about processes that unfold in stages.</p>
-<p><strong>Exercise 1.</strong> An urn contains 3 red balls and 2 blue balls. Two balls are drawn without replacement. What is the probability that both are red? Write your solution using conditional probabilities, without assuming independence.</p>
-</section>
-<section id="total-probability-different-ways-an-event-can-occur" class="level2">
-<h2 class="anchored" data-anchor-id="total-probability-different-ways-an-event-can-occur">5. Total probability: different ways an event can occur</h2>
-<p>If <span class="math inline">\(B_1,\ldots,B_k\)</span> form a <span class="concept"><strong>partition</strong></span> of the space, with <span class="math inline">\(P(B_j)&gt;0\)</span>, then</p>
+<p>the event “the outcome is greater than 3”.</p>
+<p>Under the condition <span class="math inline">\(B\)</span>, we no longer consider all six outcomes, but only those compatible with that condition:</p>
 <p><span class="math display">\[
-\boxed{P(A)=\sum_{j=1}^k P(A\mid B_j)P(B_j).}
+\{4,5,6\}.
 \]</span></p>
-<p>The <span class="concept"><strong>law of total probability</strong></span> decomposes <span class="math inline">\(P(A)\)</span> into mutually exclusive and exhaustive scenarios.</p>
-<p><strong>Exercise 2.</strong> A company ships 60% of its orders through carrier 1 and 40% through carrier 2. The probabilities of delay are 5% and 10%, respectively. What is the probability that a randomly selected order arrives late?</p>
-</section>
-<section id="bayes-from-observed-information-to-possible-scenarios" class="level2">
-<h2 class="anchored" data-anchor-id="bayes-from-observed-information-to-possible-scenarios">6. Bayes: from observed information to possible scenarios</h2>
-<p>Suppose we know the probabilities of observing evidence <span class="math inline">\(A\)</span> under each scenario <span class="math inline">\(B_j\)</span>. After observing <span class="math inline">\(A\)</span>, we want to determine the probability of each scenario.</p>
-<p><span class="concept"><strong>Bayes’ theorem</strong></span> combines the multiplication rule with the law of total probability:</p>
+<p>Two of them are even. Therefore,</p>
 <p><span class="math display">\[
-\boxed{P(B_j\mid A)=\frac{P(A\mid B_j)P(B_j)}{\sum_{\ell=1}^kP(A\mid B_\ell)P(B_\ell)}},\qquad P(A)&gt;0.
+P(A\mid B)=\frac23.
 \]</span></p>
-<p>In the language of belief updating, <span class="math inline">\(P(B_j)\)</span> is the <span class="concept"><strong>prior probability</strong></span>, and <span class="math inline">\(P(B_j\mid A)\)</span> is the <span class="concept"><strong>posterior probability</strong></span>. Bayes’ theorem does not assume that probabilities are subjective: it is an identity that holds within the probability model.</p>
-<p><strong>Exercise 3.</strong> Only 2% of manufactured items are defective. A test flags 90% of genuinely defective items and 5% of nondefective items as defective. If the test flags an item as defective, what is the probability that the item is actually defective? Explain why the answer is not 90%.</p>
+<p>The central idea is this:</p>
+<blockquote class="blockquote">
+<p><strong>Conditioning on <span class="math inline">\(B\)</span> means restricting our attention to the part of the sample space in which <span class="math inline">\(B\)</span> is true and recalculating probabilities within it.</strong></p>
+</blockquote>
+<p>There is nothing necessarily temporal about this definition. We are not saying that <span class="math inline">\(B\)</span> will occur in the future. We are simply asking what the probability of <span class="math inline">\(A\)</span> is <strong>under the condition <span class="math inline">\(B\)</span></strong>.</p>
+</section>
+<section id="the-conditional-probability-law" class="level2">
+<h2 class="anchored" data-anchor-id="the-conditional-probability-law">2. The conditional probability law</h2>
+<p>For events <span class="math inline">\(A,B\in\mathcal F\)</span>, with <span class="math inline">\(P(B)&gt;0\)</span>, we define</p>
+<p><span class="math display">\[
+\boxed{
+P(A\mid B)
+=
+\frac{P(A\cap B)}{P(B)}.
+}
+\]</span></p>
+<p>The numerator selects the outcomes in which <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> occur together.</p>
+<p>The denominator renormalizes this probability because, once we work under the condition <span class="math inline">\(B\)</span>, <span class="math inline">\(B\)</span> represents the entire relevant universe.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(B\mid B)=1
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P(B^c\mid B)=0.
+\]</span></p>
+<p>More importantly, if we keep <span class="math inline">\(B\)</span> fixed and vary <span class="math inline">\(A\)</span>, the rule</p>
+<p><span class="math display">\[
+A\longmapsto P(A\mid B)
+\]</span></p>
+<p>is itself a new probability law on <span class="math inline">\((\Omega,\mathcal F)\)</span>: it is nonnegative, assigns probability 1 to <span class="math inline">\(\Omega\)</span>, and preserves countable additivity for disjoint events.</p>
+<p>We call this law the <span class="conceito"><strong>conditional probability law</strong></span>.</p>
+</section>
+<section id="when-can-this-be-seen-as-a-revision-of-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="when-can-this-be-seen-as-a-revision-of-the-model">3. When can this be seen as a revision of the model?</h2>
+<p>Return to the covered die.</p>
+<p>Initially, we know only that the outcome belongs to</p>
+<p><span class="math display">\[
+\Omega=\{1,2,3,4,5,6\}.
+\]</span></p>
+<p>Then someone tells us precisely this:</p>
+<blockquote class="blockquote">
+<p><strong>The outcome was greater than 3.</strong></p>
+</blockquote>
+<p>This new information is precisely the event <span class="math inline">\(B\)</span>.</p>
+<p>In this case, it makes sense to stop working with the original law <span class="math inline">\(P\)</span> and instead work with</p>
+<p><span class="math display">\[
+P(\cdot\mid B).
+\]</span></p>
+<p>This is the interpretation of the <span class="conceito"><strong>revised probability model</strong></span> emphasized by Tsitsiklis.</p>
+<p>The important point is to distinguish two ideas:</p>
+<ul>
+<li><span class="math inline">\(P(A\mid B)\)</span> is <strong>defined</strong> as the probability of <span class="math inline">\(A\)</span> under the condition <span class="math inline">\(B\)</span>;</li>
+<li>when the new information received is precisely <span class="math inline">\(B\)</span>, we can <strong>use</strong> <span class="math inline">\(P(\cdot\mid B)\)</span> as the revised probability model.</li>
+</ul>
+<p>The example shows why this distinction is helpful.</p>
+<p>Before receiving the information, <span class="math inline">\(1,2,3,4,5,6\)</span> are possible outcomes in the model.</p>
+<p>After learning precisely that <span class="math inline">\(B\)</span> is true, <span class="math inline">\(1,2,3\)</span> are no longer compatible with what we know. The conditional law formalizes this new probabilistic description.</p>
+<p>Thus, the idea of revision is extremely useful — but it is an <strong>application of conditioning</strong>, not its definition.</p>
 </section>
 <section id="returning-to-independence" class="level2">
-<h2 class="anchored" data-anchor-id="returning-to-independence">7. Returning to independence</h2>
-<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent and <span class="math inline">\(P(B)&gt;0\)</span>, then <span class="math inline">\(P(A\mid B)=P(A)\)</span>: the information that <span class="math inline">\(B\)</span> has occurred does not change the probability of <span class="math inline">\(A\)</span>.</p>
-<p>But <strong>conditioning is not synonymous with dependence</strong>. Conditioning is the general operation of updating probabilities when an event is known to have occurred; independence is a special property of the joint probability law.</p>
+<h2 class="anchored" data-anchor-id="returning-to-independence">4. Returning to independence</h2>
+<p>Now we can return to the question that brought us here.</p>
+<p>If <span class="math inline">\(A\)</span> represents an event associated with the first trial, with <span class="math inline">\(P(A)&gt;0\)</span>, and <span class="math inline">\(B\)</span> an event associated with the second, we can compare</p>
+<p><span class="math display">\[
+P(B)
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+P(B\mid A).
+\]</span></p>
+<p>If</p>
+<p><span class="math display">\[
+P(B\mid A)=P(B),
+\]</span></p>
+<p>then working under the condition <span class="math inline">\(A\)</span> does not change the probability of <span class="math inline">\(B\)</span>.</p>
+<p>This is precisely the intuition behind independence that we used in the previous chapter.</p>
+<p>If, on the other hand,</p>
+<p><span class="math display">\[
+P(B\mid A)\neq P(B),
+\]</span></p>
+<p>then the condition <span class="math inline">\(A\)</span> contains probabilistically relevant information about <span class="math inline">\(B\)</span>.</p>
+<p>Conditioning has therefore given us exactly the language we needed to formalize one of the two assumptions of the IID case.</p>
 </section>
-<section id="before-continuing" class="level2">
-<h2 class="anchored" data-anchor-id="before-continuing">Before continuing</h2>
+<section id="before-moving-on" class="level2">
+<h2 class="anchored" data-anchor-id="before-moving-on">Before moving on</h2>
 <ol type="1">
-<li>Why does conditional probability not require two trials?</li>
-<li>What exactly changes in the revised probability model?</li>
-<li>What is the difference between <span class="math inline">\(P(A\mid B)\)</span> and <span class="math inline">\(P(B\mid A)\)</span>?</li>
-<li>How does the law of total probability appear in the denominator of Bayes’ formula?</li>
-<li>Why does using the term <em>belief</em> not require us to adopt a Bayesian philosophy of probability?</li>
+<li>What does it mean to say that <span class="math inline">\(P(A\mid B)\)</span> is not a statement about the future?</li>
+<li>Why do we divide by <span class="math inline">\(P(B)\)</span> when conditioning on <span class="math inline">\(B\)</span>?</li>
+<li>Under what circumstances can <span class="math inline">\(P(\cdot\mid B)\)</span> be interpreted as a revised probability model?</li>
+<li>If <span class="math inline">\(P(A)&gt;0\)</span> and <span class="math inline">\(P(B\mid A)=P(B)\)</span>, what does this tell us about the relationship between <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>?</li>
 </ol>
+<p>So far, we have used conditioning because it allowed us to formulate precisely what independence means.</p>
+<p>In the next chapter, we will return to the problem that motivated all of this: how to represent probabilistically a sequence of trials and the set of outcomes it can generate.</p>
 
 
 </section>
@@ -433,7 +493,7 @@ P(A)=\tfrac12,\qquad P(A\mid B)=\tfrac23.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/caiocvelasco\.github\.io\/foundations-for-causal-inference\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -767,6 +827,9 @@ P(A)=\tfrac12,\qquad P(A\mid B)=\tfrac23.
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../chapters/08_statistical_space.html" class="pagination-link" aria-label="From the Statistical Space to the Probability Model">
+        <span class="nav-page-text"><span class="chapter-title">From the Statistical Space to the Probability Model</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

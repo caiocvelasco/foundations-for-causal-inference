@@ -1,0 +1,62 @@
+---
+title: "From the Statistical Space to the Probability Model"
+---
+
+<!--
+INITIAL DRAFT. Complete the formalization of the random experiment without repeating
+ the construction of IID in chapter 6. Prepare the introduction of random variables.
+Reference: Spanos, Probability Theory and Statistical Inference, §§2.8–2.9,
+pp. 73–75, in the edition used in the course. Bayes is reserved for later.
+-->
+
+We began this module by trying to represent a Random Experiment mathematically. In chapter 6, we arrived at the IID case, and in chapter 7, we examined conditioning more closely to better understand independence.
+
+Now we can return to the question that motivated this construction: **how do we move from an abstract description of the experiment to a description of the data we observe?**
+
+## 1. What have we already constructed?
+
+Recall the general statistical space:
+
+$$
+\left[(\Omega^{(n)},\mathcal F^{(n)},P^{(n)}),\mathcal G_n\right].
+$$
+
+The first component describes the possible joint outcomes, their events, and their probabilities. The second, $\mathcal G_n$, represents the sequence of trials.
+
+In the IID case, we arrived at the [**simple statistical space**]{.conceito}:
+
+$$
+\boxed{\left[(\Omega,\mathcal F,P)^n,\mathcal G_n^{IID}\right].}
+$$
+
+Here, $(\Omega,\mathcal F,P)^n$ represents the product probability space, and $\mathcal G_n^{IID}$ represents the sequence of independent and identically distributed trials.
+
+This completes the abstract formalization of the random experiment in the simple case. We need not impose IID on every statistical space: it is a particular assumption about the DGP.
+
+## 2. What is still missing to represent the data?
+
+Imagine three independent tosses of the same fair coin. One possible realization of the sequence is
+
+$$
+(\text{heads},\text{tails},\text{heads}).
+$$
+
+If we want to study the occurrence of heads, we can represent heads by 1 and tails by 0. The same realization is then described numerically by
+
+$$
+(1,0,1).
+$$
+
+This is not the only possible representation. It depends on the characteristic of the outcome that we want to study.
+
+So far, our probabilities have been associated with events defined over abstract outcomes. Now we want to transfer this probabilistic structure to the numerical values we choose to represent.
+
+> **How can we associate a number with each outcome of the experiment so that we can describe the observable values probabilistically?**
+
+This need will motivate the introduction of random variables, following the transition from chapter 2 to chapter 3 of Spanos.
+
+## Before moving on
+
+1. What is the difference between the general and the simple statistical space?
+2. Why does a sequence of IID trials not yet constitute, by itself, a sample of random variables?
+3. In the coin example, why does the numerical representation depend on what we want to study?

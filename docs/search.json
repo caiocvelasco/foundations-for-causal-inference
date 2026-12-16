@@ -1037,7 +1037,7 @@
     "href": "chapters/06_iid.html#dependence-does-information-about-one-trial-change-what-we-know-about-another",
     "title": "The IID Case",
     "section": "2. Dependence: does information about one trial change what we know about another?",
-    "text": "2. Dependence: does information about one trial change what we know about another?\nThis brings us to one of the most important ideas in Probability Theory: conditioning.\nThe intuition is simple:\n\nwe have a probabilistic model; we receive new information; should we revise the probabilities we assign to events?\n\nWe will use the notation\n\\[\nP(B\\mid A)\n\\]\nto represent the probability we assign to \\(B\\) after learning that \\(A\\) has occurred.\nFor now, we do not need the formula for conditional probability. What matters is understanding its purpose: revising probabilities in light of new information.\n\nAn example involving a single trial\nConsider a fair die.\nBefore receiving any information,\n\\[\nP(\\text{even})=\\frac12.\n\\]\nNow someone tells us that the outcome was greater than \\(3\\).\nThe only outcomes that are still possible are\n\\[\n\\{4,5,6\\}.\n\\]\nTwo of them are even. Therefore,\n\\[\nP(\\text{even}\\mid \\text{outcome}&gt;3)=\\frac23.\n\\]\nThe new information has changed our probabilistic assessment.\nConditioning does not require repeated trials. We are simply updating the probabilistic model in light of additional information.\n\n\nNow return to our trials\nDefine:\n\n\\(A\\): “the first trial resulted in \\(H\\)”;\n\\(B\\): “the second trial resulted in \\(H\\)”.\n\nThe question is:\n\ndoes knowing that \\(A\\) occurred change the probability we assign to \\(B\\)?\n\nThis question naturally distinguishes two types of DGP.\nIn the DGP involving two ordinary tosses of a fair coin,\n\\[\nP^{(2)}(B)=\\frac12,\n\\qquad\nP^{(2)}(B\\mid A)=\\frac12.\n\\]\nKnowing the outcome of the first trial does not change what we expect from the second.\nIn the DGP constructed in the previous chapter, where the second outcome copies the first,\n\\[\nP^{(2)}(B)=\\frac12,\n\\qquad\nP^{(2)}(B\\mid A)=1.\n\\]\nNow, information about the first trial completely changes our assessment of the second.\nThis is the difference we want to capture with the idea of dependence.",
+    "text": "2. Dependence: does information about one trial change what we know about another?\nThis brings us to one of the most important ideas in Probability Theory: conditioning.\nThe central idea is simple:\n\nwhat is the probability of an event when we restrict our attention to cases in which another event is true?\n\nWe will use the notation\n\\[\nP(B\\mid A)\n\\]\nto represent the probability of \\(B\\) under the condition \\(A\\).\nThis definition is not temporal: \\(A\\) need not occur in the future. We are simply describing the probability of \\(B\\) within the part of the sample space in which \\(A\\) is true.\n\nAn example involving a single trial\nConsider a fair die that has already been rolled, but whose outcome remains covered.\nWithout any additional condition,\n\\[\nP(\\text{even})=\\frac12.\n\\]\nNow consider the condition that the outcome is greater than \\(3\\).\nUnder this condition, the possible outcomes are\n\\[\n\\{4,5,6\\}.\n\\]\nTwo of them are even. Therefore,\n\\[\nP(\\text{even}\\mid \\text{outcome}&gt;3)=\\frac23.\n\\]\nNothing here requires us to talk about the future: we are comparing the probability of an even outcome in the original model with its probability under the condition that the outcome is greater than 3.\nIf the additional information we receive is precisely that this condition is true, the conditional law can also be interpreted as a revised probability model. In the next chapter, we will see why this interpretation is useful — and why it is not part of the definition of conditional probability.\n\n\nNow return to our trials\nDefine:\n\n\\(A\\): “the first trial resulted in \\(H\\)”;\n\\(B\\): “the second trial resulted in \\(H\\)”.\n\nThe question is:\n\ndoes knowing that \\(A\\) occurred change the probability we assign to \\(B\\)?\n\nThis question naturally distinguishes two types of DGP.\nIn the DGP involving two ordinary tosses of a fair coin,\n\\[\nP^{(2)}(B)=\\frac12,\n\\qquad\nP^{(2)}(B\\mid A)=\\frac12.\n\\]\nKnowing the outcome of the first trial does not change what we expect from the second.\nIn the DGP constructed in the previous chapter, where the second outcome copies the first,\n\\[\nP^{(2)}(B)=\\frac12,\n\\qquad\nP^{(2)}(B\\mid A)=1.\n\\]\nNow, information about the first trial completely changes our assessment of the second.\nThis is the difference we want to capture with the idea of dependence.",
     "crumbs": [
       "Module 1 - Probability",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>The IID Case</span>"
@@ -1101,89 +1101,100 @@
   {
     "objectID": "chapters/07_conditional_probability.html",
     "href": "chapters/07_conditional_probability.html",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
+    "title": "Conditional Probability: Conditioning and Model Revision",
     "section": "",
-    "text": "1. New information, a new question\nIn the chapter on IID, we used conditional probability to investigate whether knowing the result of one trial changes the probabilities associated with another.\nNow let us study this idea in its own right:\nWe roll a fair die once. Before knowing the outcome, we ask what the probability is that it is even.\nLet \\(A=\\{2,4,6\\}\\) (“even”) and \\(B=\\{4,5,6\\}\\) (“greater than 3”). Initially, \\(P(A)=1/2\\). We then receive the information that \\(B\\) has occurred: now, among \\(4,5,6\\), two outcomes are even. Thus,\n\\[\nP(A)=\\tfrac12,\\qquad P(A\\mid B)=\\tfrac23.\n\\]\nWe have neither repeated the experiment nor changed the die. We have changed the information available about the outcome.",
+    "text": "1. What does it mean to work under a condition?\nIn the previous chapter, conditional probability appeared because we needed to answer a very specific question:\nThis question allowed us to develop the intuition behind independence.\nNow let us examine more carefully the mathematical object we used there.\nConsider again a fair die that has already been rolled, but whose outcome remains covered.\nIf\n\\[\nA=\\{2,4,6\\}\n\\]\nis the event “the outcome is even”, then, without any additional condition,\n\\[\nP(A)=\\frac12.\n\\]\nNow consider\n\\[\nB=\\{4,5,6\\},\n\\]\nthe event “the outcome is greater than 3”.\nUnder the condition \\(B\\), we no longer consider all six outcomes, but only those compatible with that condition:\n\\[\n\\{4,5,6\\}.\n\\]\nTwo of them are even. Therefore,\n\\[\nP(A\\mid B)=\\frac23.\n\\]\nThe central idea is this:\nThere is nothing necessarily temporal about this definition. We are not saying that \\(B\\) will occur in the future. We are simply asking what the probability of \\(A\\) is under the condition \\(B\\).",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
     ]
   },
   {
-    "objectID": "chapters/07_conditional_probability.html#the-revised-probability-model",
-    "href": "chapters/07_conditional_probability.html#the-revised-probability-model",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "2. The revised probability model",
-    "text": "2. The revised probability model\nFor events \\(A,B\\in\\mathcal F\\) with \\(P(B)&gt;0\\), we define\n\\[\n\\boxed{P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}.}\n\\]\nWhen we fix the event \\(B\\), the rule \\(A\\mapsto P(A\\mid B)\\) is a new probability law on the original events: the conditional probability law.\nThis is the meaning of the revised probability model emphasized by Tsitsiklis: now that we know that \\(B\\) has occurred, probabilities are calculated within \\(B\\) and appropriately normalized.\nFor example, \\(P(B\\mid B)=1\\) and \\(P(B^c\\mid B)=0\\).",
+    "objectID": "chapters/07_conditional_probability.html#what-does-it-mean-to-work-under-a-condition",
+    "href": "chapters/07_conditional_probability.html#what-does-it-mean-to-work-under-a-condition",
+    "title": "Conditional Probability: Conditioning and Model Revision",
+    "section": "",
+    "text": "Conditioning on \\(B\\) means restricting our attention to the part of the sample space in which \\(B\\) is true and recalculating probabilities within it.",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
     ]
   },
   {
-    "objectID": "chapters/07_conditional_probability.html#probabilities-as-beliefs-what-does-this-language-mean",
-    "href": "chapters/07_conditional_probability.html#probabilities-as-beliefs-what-does-this-language-mean",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "3. Probabilities as beliefs: what does this language mean?",
-    "text": "3. Probabilities as beliefs: what does this language mean?\nTsitsiklis also uses the language of probabilistic beliefs: a probability expresses the degree of plausibility we assign to an event within a model.\nReceiving new information may lead to revised beliefs, that is, conditional probabilities that differ from the initial probabilities.\nIt is important to distinguish the language of information updating from a philosophical claim: the conditional probability formula holds regardless of whether we adopt a frequentist or a subjective interpretation of probability.",
+    "objectID": "chapters/07_conditional_probability.html#the-conditional-probability-law",
+    "href": "chapters/07_conditional_probability.html#the-conditional-probability-law",
+    "title": "Conditional Probability: Conditioning and Model Revision",
+    "section": "2. The conditional probability law",
+    "text": "2. The conditional probability law\nFor events \\(A,B\\in\\mathcal F\\), with \\(P(B)&gt;0\\), we define\n\\[\n\\boxed{\nP(A\\mid B)\n=\n\\frac{P(A\\cap B)}{P(B)}.\n}\n\\]\nThe numerator selects the outcomes in which \\(A\\) and \\(B\\) occur together.\nThe denominator renormalizes this probability because, once we work under the condition \\(B\\), \\(B\\) represents the entire relevant universe.\nTherefore,\n\\[\nP(B\\mid B)=1\n\\]\nand\n\\[\nP(B^c\\mid B)=0.\n\\]\nMore importantly, if we keep \\(B\\) fixed and vary \\(A\\), the rule\n\\[\nA\\longmapsto P(A\\mid B)\n\\]\nis itself a new probability law on \\((\\Omega,\\mathcal F)\\): it is nonnegative, assigns probability 1 to \\(\\Omega\\), and preserves countable additivity for disjoint events.\nWe call this law the conditional probability law.",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
     ]
   },
   {
-    "objectID": "chapters/07_conditional_probability.html#the-multiplication-rule",
-    "href": "chapters/07_conditional_probability.html#the-multiplication-rule",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "4. The multiplication rule",
-    "text": "4. The multiplication rule\nThe definition of conditioning implies:\n\\[\n\\boxed{P(A\\cap B)=P(B)P(A\\mid B).}\n\\]\nIf \\(P(A)&gt;0\\), we can also write \\(P(A\\cap B)=P(A)P(B\\mid A)\\). This rule is useful for reasoning about processes that unfold in stages.\nExercise 1. An urn contains 3 red balls and 2 blue balls. Two balls are drawn without replacement. What is the probability that both are red? Write your solution using conditional probabilities, without assuming independence.",
+    "objectID": "chapters/07_conditional_probability.html#when-can-this-be-seen-as-a-revision-of-the-model",
+    "href": "chapters/07_conditional_probability.html#when-can-this-be-seen-as-a-revision-of-the-model",
+    "title": "Conditional Probability: Conditioning and Model Revision",
+    "section": "3. When can this be seen as a revision of the model?",
+    "text": "3. When can this be seen as a revision of the model?\nReturn to the covered die.\nInitially, we know only that the outcome belongs to\n\\[\n\\Omega=\\{1,2,3,4,5,6\\}.\n\\]\nThen someone tells us precisely this:\n\nThe outcome was greater than 3.\n\nThis new information is precisely the event \\(B\\).\nIn this case, it makes sense to stop working with the original law \\(P\\) and instead work with\n\\[\nP(\\cdot\\mid B).\n\\]\nThis is the interpretation of the revised probability model emphasized by Tsitsiklis.\nThe important point is to distinguish two ideas:\n\n\\(P(A\\mid B)\\) is defined as the probability of \\(A\\) under the condition \\(B\\);\nwhen the new information received is precisely \\(B\\), we can use \\(P(\\cdot\\mid B)\\) as the revised probability model.\n\nThe example shows why this distinction is helpful.\nBefore receiving the information, \\(1,2,3,4,5,6\\) are possible outcomes in the model.\nAfter learning precisely that \\(B\\) is true, \\(1,2,3\\) are no longer compatible with what we know. The conditional law formalizes this new probabilistic description.\nThus, the idea of revision is extremely useful — but it is an application of conditioning, not its definition.",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/07_conditional_probability.html#total-probability-different-ways-an-event-can-occur",
-    "href": "chapters/07_conditional_probability.html#total-probability-different-ways-an-event-can-occur",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "5. Total probability: different ways an event can occur",
-    "text": "5. Total probability: different ways an event can occur\nIf \\(B_1,\\ldots,B_k\\) form a partition of the space, with \\(P(B_j)&gt;0\\), then\n\\[\n\\boxed{P(A)=\\sum_{j=1}^k P(A\\mid B_j)P(B_j).}\n\\]\nThe law of total probability decomposes \\(P(A)\\) into mutually exclusive and exhaustive scenarios.\nExercise 2. A company ships 60% of its orders through carrier 1 and 40% through carrier 2. The probabilities of delay are 5% and 10%, respectively. What is the probability that a randomly selected order arrives late?",
-    "crumbs": [
-      "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/07_conditional_probability.html#bayes-from-observed-information-to-possible-scenarios",
-    "href": "chapters/07_conditional_probability.html#bayes-from-observed-information-to-possible-scenarios",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "6. Bayes: from observed information to possible scenarios",
-    "text": "6. Bayes: from observed information to possible scenarios\nSuppose we know the probabilities of observing evidence \\(A\\) under each scenario \\(B_j\\). After observing \\(A\\), we want to determine the probability of each scenario.\nBayes’ theorem combines the multiplication rule with the law of total probability:\n\\[\n\\boxed{P(B_j\\mid A)=\\frac{P(A\\mid B_j)P(B_j)}{\\sum_{\\ell=1}^kP(A\\mid B_\\ell)P(B_\\ell)}},\\qquad P(A)&gt;0.\n\\]\nIn the language of belief updating, \\(P(B_j)\\) is the prior probability, and \\(P(B_j\\mid A)\\) is the posterior probability. Bayes’ theorem does not assume that probabilities are subjective: it is an identity that holds within the probability model.\nExercise 3. Only 2% of manufactured items are defective. A test flags 90% of genuinely defective items and 5% of nondefective items as defective. If the test flags an item as defective, what is the probability that the item is actually defective? Explain why the answer is not 90%.",
-    "crumbs": [
-      "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
     ]
   },
   {
     "objectID": "chapters/07_conditional_probability.html#returning-to-independence",
     "href": "chapters/07_conditional_probability.html#returning-to-independence",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "7. Returning to independence",
-    "text": "7. Returning to independence\nIf \\(A\\) and \\(B\\) are independent and \\(P(B)&gt;0\\), then \\(P(A\\mid B)=P(A)\\): the information that \\(B\\) has occurred does not change the probability of \\(A\\).\nBut conditioning is not synonymous with dependence. Conditioning is the general operation of updating probabilities when an event is known to have occurred; independence is a special property of the joint probability law.",
+    "title": "Conditional Probability: Conditioning and Model Revision",
+    "section": "4. Returning to independence",
+    "text": "4. Returning to independence\nNow we can return to the question that brought us here.\nIf \\(A\\) represents an event associated with the first trial, with \\(P(A)&gt;0\\), and \\(B\\) an event associated with the second, we can compare\n\\[\nP(B)\n\\]\nwith\n\\[\nP(B\\mid A).\n\\]\nIf\n\\[\nP(B\\mid A)=P(B),\n\\]\nthen working under the condition \\(A\\) does not change the probability of \\(B\\).\nThis is precisely the intuition behind independence that we used in the previous chapter.\nIf, on the other hand,\n\\[\nP(B\\mid A)\\neq P(B),\n\\]\nthen the condition \\(A\\) contains probabilistically relevant information about \\(B\\).\nConditioning has therefore given us exactly the language we needed to formalize one of the two assumptions of the IID case.",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
     ]
   },
   {
-    "objectID": "chapters/07_conditional_probability.html#before-continuing",
-    "href": "chapters/07_conditional_probability.html#before-continuing",
-    "title": "Conditional Probability: Information, Updating Probabilities, and Bayes",
-    "section": "Before continuing",
-    "text": "Before continuing\n\nWhy does conditional probability not require two trials?\nWhat exactly changes in the revised probability model?\nWhat is the difference between \\(P(A\\mid B)\\) and \\(P(B\\mid A)\\)?\nHow does the law of total probability appear in the denominator of Bayes’ formula?\nWhy does using the term belief not require us to adopt a Bayesian philosophy of probability?",
+    "objectID": "chapters/07_conditional_probability.html#before-moving-on",
+    "href": "chapters/07_conditional_probability.html#before-moving-on",
+    "title": "Conditional Probability: Conditioning and Model Revision",
+    "section": "Before moving on",
+    "text": "Before moving on\n\nWhat does it mean to say that \\(P(A\\mid B)\\) is not a statement about the future?\nWhy do we divide by \\(P(B)\\) when conditioning on \\(B\\)?\nUnder what circumstances can \\(P(\\cdot\\mid B)\\) be interpreted as a revised probability model?\nIf \\(P(A)&gt;0\\) and \\(P(B\\mid A)=P(B)\\), what does this tell us about the relationship between \\(A\\) and \\(B\\)?\n\nSo far, we have used conditioning because it allowed us to formulate precisely what independence means.\nIn the next chapter, we will return to the problem that motivated all of this: how to represent probabilistically a sequence of trials and the set of outcomes it can generate.",
     "crumbs": [
       "Module 1 - Probability",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Information, Updating Probabilities, and Bayes</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Conditional Probability: Conditioning and Model Revision</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08_statistical_space.html",
+    "href": "chapters/08_statistical_space.html",
+    "title": "From the Statistical Space to the Probability Model",
+    "section": "",
+    "text": "1. What have we already constructed?\nWe began this module by trying to represent a Random Experiment mathematically. In chapter 6, we arrived at the IID case, and in chapter 7, we examined conditioning more closely to better understand independence.\nNow we can return to the question that motivated this construction: how do we move from an abstract description of the experiment to a description of the data we observe?\nRecall the general statistical space:\n\\[\n\\left[(\\Omega^{(n)},\\mathcal F^{(n)},P^{(n)}),\\mathcal G_n\\right].\n\\]\nThe first component describes the possible joint outcomes, their events, and their probabilities. The second, \\(\\mathcal G_n\\), represents the sequence of trials.\nIn the IID case, we arrived at the simple statistical space:\n\\[\n\\boxed{\\left[(\\Omega,\\mathcal F,P)^n,\\mathcal G_n^{IID}\\right].}\n\\]\nHere, \\((\\Omega,\\mathcal F,P)^n\\) represents the product probability space, and \\(\\mathcal G_n^{IID}\\) represents the sequence of independent and identically distributed trials.\nThis completes the abstract formalization of the random experiment in the simple case. We need not impose IID on every statistical space: it is a particular assumption about the DGP.",
+    "crumbs": [
+      "Module 1 - Probability",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>From the Statistical Space to the Probability Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08_statistical_space.html#what-is-still-missing-to-represent-the-data",
+    "href": "chapters/08_statistical_space.html#what-is-still-missing-to-represent-the-data",
+    "title": "From the Statistical Space to the Probability Model",
+    "section": "2. What is still missing to represent the data?",
+    "text": "2. What is still missing to represent the data?\nImagine three independent tosses of the same fair coin. One possible realization of the sequence is\n\\[\n(\\text{heads},\\text{tails},\\text{heads}).\n\\]\nIf we want to study the occurrence of heads, we can represent heads by 1 and tails by 0. The same realization is then described numerically by\n\\[\n(1,0,1).\n\\]\nThis is not the only possible representation. It depends on the characteristic of the outcome that we want to study.\nSo far, our probabilities have been associated with events defined over abstract outcomes. Now we want to transfer this probabilistic structure to the numerical values we choose to represent.\n\nHow can we associate a number with each outcome of the experiment so that we can describe the observable values probabilistically?\n\nThis need will motivate the introduction of random variables, following the transition from chapter 2 to chapter 3 of Spanos.",
+    "crumbs": [
+      "Module 1 - Probability",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>From the Statistical Space to the Probability Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08_statistical_space.html#before-moving-on",
+    "href": "chapters/08_statistical_space.html#before-moving-on",
+    "title": "From the Statistical Space to the Probability Model",
+    "section": "Before moving on",
+    "text": "Before moving on\n\nWhat is the difference between the general and the simple statistical space?\nWhy does a sequence of IID trials not yet constitute, by itself, a sample of random variables?\nIn the coin example, why does the numerical representation depend on what we want to study?",
+    "crumbs": [
+      "Module 1 - Probability",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>From the Statistical Space to the Probability Model</span>"
     ]
   }
 ]

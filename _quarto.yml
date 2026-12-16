@@ -44,6 +44,7 @@ book:
         - chapters/05_sampling_space.qmd
         - chapters/06_iid.qmd
         - chapters/07_conditional_probability.qmd
+        - chapters/08_statistical_space.qmd
 
 format:
   html:

@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
 
 <title>Empirical Modeling: from the Real World to the Statistical Model – Foundations for Causal Inference</title>
 <style>
@@ -145,6 +146,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Empirical Modeling: from the Real World to the Statistical Model – Foundations for Causal Inference">
+<meta property="og:description" content="In-depth lecture notes connecting probability, statistical inference, regression, and causal inference through theory and real-world applications.">
+<meta property="og:image" content="https://caiocvelasco.github.io/foundations-for-causal-inference/chapters/images/principal_2.png">
+<meta property="og:site_name" content="Foundations for Causal Inference">
 </head>
 
 <body class="nav-sidebar docked quarto-light">
@@ -263,7 +268,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conditional Probability: Information, Updating Probabilities, and Bayes</span></a>
+  <a href="../chapters/07_conditional_probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Conditional Probability: Conditioning and Model Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08_statistical_space.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">From the Statistical Space to the Probability Model</span></a>
   </div>
 </li>
       </ul>
@@ -804,7 +814,7 @@ The next step
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/caiocvelasco\.github\.io\/foundations-for-causal-inference\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
